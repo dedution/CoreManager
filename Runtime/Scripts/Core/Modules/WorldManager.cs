@@ -14,6 +14,8 @@ using System.IO;
 
 namespace core.modules
 {
+    // TODO: Redesign WorldManager to use LoadingManager as the task loader and make use of the loading operation interface
+
     public enum WLoaderChunkStates
     {
         Unloaded,
@@ -281,64 +283,6 @@ namespace core.modules
         private async void TaskCaller(BaseTask task)
         {
             await task.Execute(onTaskCompleted);
-        }
-
-        public override void OnGUI()
-        {
-            // Write debug information here
-            // Levels available
-            // Chunks for each level
-            // Are they loaded or not?
-            // Are they loading?
-            // Percentage
-            return;
-            
-            if(!LoaderInit)
-                return;
-            
-            float baseX = 50, baseY = 120;
-
-            SetUIMatrix();
-
-            var levelIDS = worldConfigData.GetLevelIDs();
-
-            for(int i = 0; i < levelIDS.Count; i++)
-            {
-                m_labelStyle.normal.textColor = Color.white;
-                m_labelStyle.alignment = TextAnchor.MiddleLeft;
-                
-                var chunkIDs = worldConfigData.GetLevelChunkIDs(levelIDS[i]);
-
-                // Draw level name
-                GUI.Label(new Rect(baseX, baseY, 150, 25), levelIDS[i], m_labelStyle);
-
-                baseY += 15;
-
-                GUI.Label(new Rect(baseX + levelIDS[i].Length, baseY, 150, 25), "|", m_labelStyle);
-                baseY += 15;
-
-                for(int j = 0; j < chunkIDs.Count; j++)
-                {
-                    m_labelStyle.normal.textColor = Color.white;
-                    
-                    // Draw Chunk state
-                    var baseOffsetX = baseX + levelIDS[i].Length;
-
-                    GUI.Label(new Rect(baseOffsetX + 5, baseY, 150, 25), "→", m_labelStyle);
-                    GUI.Label(new Rect(baseOffsetX + 25, baseY, 150, 25), chunkIDs[j], m_labelStyle);
-                    
-                    //m_labelStyle.fontStyle = FontStyle.Bold;
-                    m_labelStyle.normal.textColor = Color.green;
-
-                    GUI.Label(new Rect(baseOffsetX + (chunkIDs[j].Length * 8) , baseY, 150, 25), "( LOADED! )", m_labelStyle);
-
-                    baseY += 15;
-                }
-
-                baseY += 15;
-            }
-
-            ResetUIMatrix();
         }
     }
 }
