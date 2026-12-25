@@ -5,7 +5,7 @@ using Generation.DynamicGrid;
 
 namespace core.modules
 {
-    public class GridWorldManager : BaseModule
+    public class GridWorldModule : BaseModule
     {
         private List<GridWorldPiece> GridWorldChunks = new List<GridWorldPiece>();
         private int GridChunk_CurrentIndex = 4;

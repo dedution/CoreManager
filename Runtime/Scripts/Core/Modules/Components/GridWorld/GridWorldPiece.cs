@@ -37,7 +37,7 @@ namespace Generation.DynamicGrid
 
         public void RegisterPieceOnGridWorld()
         {
-            ActOnModule((GridWorldManager _ref) => { _ref.GridWorld_AddChunk(this); });
+            ActOnModule((GridWorldModule _ref) => { _ref.GridWorld_AddChunk(this); });
         }
 
         public void UpdateChunkPosition(Vector3 _newPosition)

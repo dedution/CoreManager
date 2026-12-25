@@ -22,7 +22,7 @@ namespace core.modules
         Disconnected
     }
 
-    public class NetworkManager : BaseModule
+    public class NetworkModule : BaseModule
     {
         private NetworkClient m_selfClient;
         private NetworkTypes m_currentNetworkMode = NetworkTypes.Client;

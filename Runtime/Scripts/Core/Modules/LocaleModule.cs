@@ -35,7 +35,7 @@ namespace core.modules
     // Port logic for auto translation of locstrings using the Evil Below method
     // Adapt that logic to use AI like chatGPT to handle the translations
 
-    public class LocaleManager : BaseModule
+    public class LocaleModule : BaseModule
     {
         private delegate void LocaleRefDelegate();
         private LocaleRefDelegate LocaleManager_Update;

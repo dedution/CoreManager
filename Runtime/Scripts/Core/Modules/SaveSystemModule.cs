@@ -79,7 +79,7 @@ namespace core.modules
         }
     }
 
-    public class SaveSystemManager : BaseModule
+    public class SaveSystemModule : BaseModule
     {
         public GameSaveData gameSaveData = new GameSaveData();
 

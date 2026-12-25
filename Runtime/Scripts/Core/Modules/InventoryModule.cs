@@ -8,7 +8,7 @@ using System.IO;
 
 namespace core.modules
 {
-    public class InventoryManager : BaseModule
+    public class InventoryModule : BaseModule
     {
         private bool m_inventoryIsLoaded = false;
         private List<InventoryItem> inventoryData = new List<InventoryItem>();

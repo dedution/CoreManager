@@ -14,7 +14,7 @@ using System.IO;
 
 namespace core.modules
 {
-    // TODO: Redesign WorldManager to use LoadingManager as the task loader and make use of the loading operation interface
+    // TODO: Redesign WorldModule to use LoadingManager as the task loader and make use of the loading operation interface
 
     public enum WLoaderChunkStates
     {
@@ -166,7 +166,7 @@ namespace core.modules
     }
 
     // Handling of world data (Data to stream and load, light configuration, optimizations and etc)
-    public class WorldManager : BaseModule
+    public class WorldModule : BaseModule
     {
         private Queue<BaseTask> loaderTasks = new Queue<BaseTask>();
         private bool LoaderInit = false;

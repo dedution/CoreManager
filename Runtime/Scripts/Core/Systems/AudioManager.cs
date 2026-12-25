@@ -20,7 +20,6 @@ namespace core.modules
     {
         // TODO:
         // Loading audio for UI
-        // Pool-based play audio at 3D point (that doesnt bug out with timescale at 0)
         // Controller audio support
         // Implement support for audio occlusion
 
@@ -35,7 +34,7 @@ namespace core.modules
         public static void Init()
         {
             if (PoolRoot != null)
-                UnityEngine.Object.Destroy(PoolRoot);
+                Object.Destroy(PoolRoot);
 
             AudioSourcePool.Clear();
             LoadedAudioData.Clear();
@@ -104,7 +103,7 @@ namespace core.modules
         private static void PopulatePool()
         {
             PoolRoot = new GameObject("Audio Source Pool");
-            UnityEngine.Object.DontDestroyOnLoad(PoolRoot);
+            Object.DontDestroyOnLoad(PoolRoot);
             CoroutineRunner = PoolRoot.AddComponent<AudioManagerCoroutineRunner>();
 
             for(int i = 0; i < POOLSIZE; i++)

@@ -61,7 +61,7 @@ namespace core.gameplay
         void Start()
         {
             // Register Actor
-            ActOnModule((ActorManager _ref) => { _ref.RegisterActor(this); });
+            ActOnModule((ActorModule _ref) => { _ref.RegisterActor(this); });
 
             // Initialize actor
             onStart();
@@ -79,7 +79,7 @@ namespace core.gameplay
             T _data = _defaultData;
 
             if (saveDataParameters.Enabled)
-                ActOnModule((SaveSystemManager _ref) => { _data = _ref.SaveSystem_GameData_Get(saveDataParameters.GUID, _dataKey, _defaultData); }, true);
+                ActOnModule((SaveSystemModule _ref) => { _data = _ref.SaveSystem_GameData_Get(saveDataParameters.GUID, _dataKey, _defaultData); }, true);
 
             return _data;
         }
@@ -87,13 +87,13 @@ namespace core.gameplay
         protected void SaveSystem_SetData<T>(string _dataKey, T _savedata)
         {
             if (saveDataParameters.Enabled)
-                ActOnModule((SaveSystemManager _ref) => { _ref.SaveSystem_GameData_Set(saveDataParameters.GUID, _dataKey, _savedata); }, true);
+                ActOnModule((SaveSystemModule _ref) => { _ref.SaveSystem_GameData_Set(saveDataParameters.GUID, _dataKey, _savedata); }, true);
         }
 
         private void OnDestroy()
         {
             // Unregister Actor
-            ActOnModule((ActorManager _ref) => { _ref.UnregisterActor(this); });
+            ActOnModule((ActorModule _ref) => { _ref.UnregisterActor(this); });
             ClearAllRegisteredActions();
             onDestroy();
         }

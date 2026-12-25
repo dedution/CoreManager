@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace core.modules
 {
-    public class ResourceManager : BaseModule
+    public class ResourceModule : BaseModule
     {
         // TODO:
         // This module will handle the load and unload of resources

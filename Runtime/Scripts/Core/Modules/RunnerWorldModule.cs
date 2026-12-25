@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace core.modules
 {
-    public class RunnerWorldManager : BaseModule
+    public class RunnerWorldModule : BaseModule
     {
         private GameObject m_NodePrefab;
         public List<RunnerWorldNode> m_RunnerNodes = new List<RunnerWorldNode>();

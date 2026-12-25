@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace core.modules
 {
-    public class DebugManager : BaseModule
+    public class DebugModule : BaseModule
     {
         private bool m_isActive = false;
         private CursorLockMode previous_cursorLockMode = CursorLockMode.None;

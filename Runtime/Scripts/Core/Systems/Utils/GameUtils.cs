@@ -32,14 +32,14 @@ namespace core.utils
 
         public static void StartTimer(string timerID, float duration, bool useUnscaledTime, Action onTimerEnd)
         {
-            ActOnModule((TimeManager _ref) => {
+            ActOnModule((TimeModule _ref) => {
                 _ref.StartTimer(timerID, duration, useUnscaledTime, onTimerEnd);
             });
         }
 
         public static void StopTimer(string timerID)
         {
-            ActOnModule((TimeManager _ref) => {
+            ActOnModule((TimeModule _ref) => {
                 _ref.StopTimer(timerID);
             });
         }
@@ -48,7 +48,7 @@ namespace core.utils
         {
             float time = 0f;
 
-            ActOnModule((TimeManager _ref) => {
+            ActOnModule((TimeModule _ref) => {
                 time = _ref.GetTimeRemaining(timerID);
             });
 

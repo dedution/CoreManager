@@ -32,6 +32,23 @@ namespace core
         private const string CONFIGFILENAME = "module_config.json";
         private const string CONFIGRESOURCEPATH = "modules/module_config";
         private const string CONFIGRESOURCESFOLDER = "Resources/modules";
+        private static readonly Dictionary<string, Type> LegacyModuleTypes = new Dictionary<string, Type>
+        {
+            { "core.modules.ActorManager", typeof(ActorModule) },
+            { "core.modules.AIManager", typeof(AIModule) },
+            { "core.modules.DebugManager", typeof(DebugModule) },
+            { "core.modules.GenerationManager", typeof(GenerationModule) },
+            { "core.modules.GridWorldManager", typeof(GridWorldModule) },
+            { "core.modules.InventoryManager", typeof(InventoryModule) },
+            { "core.modules.LocaleManager", typeof(LocaleModule) },
+            { "core.modules.NetworkManager", typeof(NetworkModule) },
+            { "core.modules.ResourceManager", typeof(ResourceModule) },
+            { "core.modules.RunnerWorldManager", typeof(RunnerWorldModule) },
+            { "core.modules.SaveSystemManager", typeof(SaveSystemModule) },
+            { "core.modules.SubtitleManager", typeof(SubtitleModule) },
+            { "core.modules.TimeManager", typeof(TimeModule) },
+            { "core.modules.WorldManager", typeof(WorldModule) }
+        };
 
         public ModuleManager()
         {
@@ -73,6 +90,13 @@ namespace core
             ModulesConfiguration = _data;
             if (ModulesConfiguration.Modules == null)
                 ModulesConfiguration.Modules = new List<string>();
+
+            for (int i = 0; i < ModulesConfiguration.Modules.Count; i++)
+            {
+                string moduleName = ModulesConfiguration.Modules[i];
+                if (moduleName != null && LegacyModuleTypes.TryGetValue(moduleName, out Type moduleType))
+                    ModulesConfiguration.Modules[i] = moduleType.FullName;
+            }
 
             isConfigurationLoaded = true;
         }

@@ -91,7 +91,7 @@ namespace core.gameplay
             // State classes need to be formated as follows: 
             // CharName_State_StateName
             
-            ActOnModule((AIManager _ref) => {
+            ActOnModule((AIModule _ref) => {
                 m_characterStates = _ref.GetRegisteredAIStates(this);
             });
 
@@ -107,7 +107,7 @@ namespace core.gameplay
                 m_characterStates.Add(stateName, _state);
             }
 
-            ActOnModule((AIManager _ref) => {
+            ActOnModule((AIModule _ref) => {
                 _ref.RegisterAIStates(this);
             });
         }

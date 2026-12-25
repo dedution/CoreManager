@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace core.modules
 {
-    public class ActorManager : BaseModule
+    public class ActorModule : BaseModule
     {
         private GameActor m_playerController;
 

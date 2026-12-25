@@ -7,7 +7,7 @@ using static core.GameManager;
 
 namespace core.modules
 {
-    public class SubtitleManager : BaseModule
+    public class SubtitleModule : BaseModule
     {
         private delegate void SubtitleInformer(string sub, float timer);
         private SubtitleInformer InformSubtitle;

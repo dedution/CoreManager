@@ -16,7 +16,7 @@ using core.gameplay;
 
 namespace core.modules
 {
-    public class AIManager : BaseModule
+    public class AIModule : BaseModule
     {
         //private Queue<object> AICalculationQueue = new Queue<object>();
         

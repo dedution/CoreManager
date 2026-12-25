@@ -44,7 +44,7 @@ namespace core.modules
         }
     }
 
-    public class TimeManager : BaseModule
+    public class TimeModule : BaseModule
     {
         private Dictionary<string, Timer> timers = new Dictionary<string, Timer>();
 

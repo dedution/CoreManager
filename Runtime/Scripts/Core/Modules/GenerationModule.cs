@@ -11,9 +11,9 @@ namespace core.modules
     // Dungeon generation algorithms (easier interior world building) - refer 
     // Terrain generation algorithms
 
-    public class GenerationManager : BaseModule
+    public class GenerationModule : BaseModule
     {
-        public GenerationManager()
+        public GenerationModule()
         {
         }
 
