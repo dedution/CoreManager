@@ -56,12 +56,12 @@ namespace core.gameplay
         public ActorsaveData saveDataParameters = new ActorsaveData();
 
         // Input helpers
-        private Dictionary<string, List<InputReference>> _input_callbacks = new Dictionary<string, List<InputReference>>();
+        private Dictionary<string, List<InputReference>> inputCallbacks = new Dictionary<string, List<InputReference>>();
 
         void Start()
         {
             // Register Actor
-            ActOnModule((ActorModule _ref) => { _ref.RegisterActor(this); });
+            ActOnModule((ActorModule module) => { module.RegisterActor(this); });
 
             // Initialize actor
             onStart();
@@ -74,26 +74,26 @@ namespace core.gameplay
         public virtual void onUpdate()
         { }
 
-        protected T SaveSystem_GetData<T>(string _dataKey, T _defaultData)
+        protected T SaveSystem_GetData<T>(string dataKey, T defaultData)
         {
-            T _data = _defaultData;
+            T data = defaultData;
 
             if (saveDataParameters.Enabled)
-                ActOnModule((SaveSystemModule _ref) => { _data = _ref.SaveSystem_GameData_Get(saveDataParameters.GUID, _dataKey, _defaultData); }, true);
+                ActOnModule((SaveSystemModule module) => { data = module.SaveSystem_GameData_Get(saveDataParameters.GUID, dataKey, defaultData); }, true);
 
-            return _data;
+            return data;
         }
 
-        protected void SaveSystem_SetData<T>(string _dataKey, T _savedata)
+        protected void SaveSystem_SetData<T>(string dataKey, T saveData)
         {
             if (saveDataParameters.Enabled)
-                ActOnModule((SaveSystemModule _ref) => { _ref.SaveSystem_GameData_Set(saveDataParameters.GUID, _dataKey, _savedata); }, true);
+                ActOnModule((SaveSystemModule module) => { module.SaveSystem_GameData_Set(saveDataParameters.GUID, dataKey, saveData); }, true);
         }
 
         private void OnDestroy()
         {
             // Unregister Actor
-            ActOnModule((ActorModule _ref) => { _ref.UnregisterActor(this); });
+            ActOnModule((ActorModule module) => { module.UnregisterActor(this); });
             ClearAllRegisteredActions();
             onDestroy();
         }
@@ -109,41 +109,41 @@ namespace core.gameplay
             return new Argument[] { };
         }
 
-        private void AddToCallbacks(string action, InputCallbackType callback_type, Action<CallbackContext> _logicAction, string _map = "Player")
+        private void AddToCallbacks(string action, InputCallbackType callback_type, Action<CallbackContext> logicAction, string map = "Player")
         {
-            InputReference reference = new InputReference(action, callback_type, _logicAction);
+            InputReference reference = new InputReference(action, callback_type, logicAction);
 
-            if (!_input_callbacks.ContainsKey(_map))
+            if (!inputCallbacks.ContainsKey(map))
             {
-                _input_callbacks.Add(_map, new List<InputReference>());
+                inputCallbacks.Add(map, new List<InputReference>());
             }
 
-            _input_callbacks[_map].Add(reference);
+            inputCallbacks[map].Add(reference);
         }
 
-        protected void RegisterActionPressed(string action, Action<CallbackContext> _logicAction, string _map = "Player")
+        protected void RegisterActionPressed(string action, Action<CallbackContext> logicAction, string map = "Player")
         {
-            InputManager.onActionPressed(action, _logicAction, _map);
-            AddToCallbacks(action, InputCallbackType.Pressed, _logicAction, _map);
+            InputManager.onActionPressed(action, logicAction, map);
+            AddToCallbacks(action, InputCallbackType.Pressed, logicAction, map);
         }
 
-        protected void RegisterActionHold(string action, Action<CallbackContext> _logicAction, string _map = "Player")
+        protected void RegisterActionHold(string action, Action<CallbackContext> logicAction, string map = "Player")
         {
-            InputManager.onActionHold(action, _logicAction, _map);
-            AddToCallbacks(action, InputCallbackType.Hold, _logicAction, _map);
+            InputManager.onActionHold(action, logicAction, map);
+            AddToCallbacks(action, InputCallbackType.Hold, logicAction, map);
         }
 
-        protected void RegisterActionReleased(string action, Action<CallbackContext> _logicAction, string _map = "Player")
+        protected void RegisterActionReleased(string action, Action<CallbackContext> logicAction, string map = "Player")
         {
-            InputManager.onActionReleased(action, _logicAction, _map);
-            AddToCallbacks(action, InputCallbackType.Released, _logicAction, _map);
+            InputManager.onActionReleased(action, logicAction, map);
+            AddToCallbacks(action, InputCallbackType.Released, logicAction, map);
         }
 
         protected void ClearAllRegisteredActions()
         {
-            foreach (string map in _input_callbacks.Keys)
+            foreach (string map in inputCallbacks.Keys)
             {
-                foreach (InputReference input_ref in _input_callbacks[map])
+                foreach (InputReference input_ref in inputCallbacks[map])
                 {
                     switch (input_ref.callback_type)
                     {
@@ -165,7 +165,7 @@ namespace core.gameplay
                     }
                 }
             }
-            _input_callbacks.Clear();
+            inputCallbacks.Clear();
         }
         #endregion
     }

@@ -21,14 +21,14 @@ namespace Generation.RunnerWorld
             return transform.localPosition.z;
         }
 
-        public void SetPosition(float _newPos)
+        public void SetPosition(float newPos)
         {
-            transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y, _newPos);
+            transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y, newPos);
         }
 
-        public void SetPosition(Vector3 _newPos)
+        public void SetPosition(Vector3 newPos)
         {
-            transform.localPosition = _newPos;
+            transform.localPosition = newPos;
         }
     }
 }

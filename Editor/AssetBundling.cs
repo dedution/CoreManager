@@ -23,12 +23,12 @@ public class AssetBundling
     {
         string assetBundleDirectory = "Assets/AssetBundles/Audio";
         string audioConfigFile = Path.Combine(assetBundleDirectory, "audio.json");
-        AssetBundleBuild _buildData = new AssetBundleBuild();
+        AssetBundleBuild buildData = new AssetBundleBuild();
         
         if(!Directory.Exists(assetBundleDirectory))
         {
             UnityEngine.Debug.LogError("Failed to build Audio Pack!");
-            return _buildData;
+            return buildData;
         }
 
         // Delete previous audio json
@@ -39,7 +39,7 @@ public class AssetBundling
         var info = new DirectoryInfo(assetBundleDirectory);
         var fileInfo = info.GetFiles();
 
-        AudioData _audioData = new AudioData();
+        AudioData manifest = new AudioData();
         List<string> audioClips = new List<string>();
         List<string> audioClipsPaths = new List<string>();
 
@@ -60,11 +60,11 @@ public class AssetBundling
         }
 
         audioClipsPaths.Add(audioConfigFile);
-        _audioData.audioclips = audioClips.ToArray();
-        _buildData.assetNames = audioClipsPaths.ToArray();
-        _buildData.assetBundleName = "AudioPack";
+        manifest.audioclips = audioClips.ToArray();
+        buildData.assetNames = audioClipsPaths.ToArray();
+        buildData.assetBundleName = "AudioPack";
 
-        string jsonData = JsonUtility.ToJson(_audioData);
+        string jsonData = JsonUtility.ToJson(manifest);
 
         //Write json data to file
         StreamWriter writer = new StreamWriter(audioConfigFile, false);
@@ -74,7 +74,7 @@ public class AssetBundling
         //Re-import the file to update the reference in the editor
         AssetDatabase.ImportAsset(audioConfigFile);
 
-        return _buildData;
+        return buildData;
     }
 }
 

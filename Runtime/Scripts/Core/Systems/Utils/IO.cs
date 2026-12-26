@@ -10,12 +10,12 @@ namespace core
 {
     public class IO
     {
-        public static void ReadDataFromFile(string _FilePath, bool isAsync = false, Action<string> _callBackSuccess = null, Action _callBackFailure = null)
+        public static void ReadDataFromFile(string filePath, bool isAsync = false, Action<string> onSuccess = null, Action onFailure = null)
         {
-            if (!File.Exists(_FilePath))
+            if (!File.Exists(filePath))
             {
-                if (_callBackFailure != null)
-                    _callBackFailure.Invoke();
+                if (onFailure != null)
+                    onFailure.Invoke();
 
                 return;
             }
@@ -23,104 +23,104 @@ namespace core
             // On Main thread
             if (!isAsync)
             {
-                StreamReader reader = new StreamReader(_FilePath);
-                string _data = reader.ReadToEnd();
+                StreamReader reader = new StreamReader(filePath);
+                string data = reader.ReadToEnd();
                 reader.Close();
 
-                if (_callBackSuccess != null)
-                    _callBackSuccess.Invoke(_data);
+                if (onSuccess != null)
+                    onSuccess.Invoke(data);
             }
             // Async task
             else
-                ReadTextAsync(_FilePath, _callBackSuccess);
+                ReadTextAsync(filePath, onSuccess);
         }
 
-        public static void ReadDataFromFile<T>(string _FilePath, bool isAsync = false, Action<T> _callBackSuccess = null, Action _callBackFailure = null)
+        public static void ReadDataFromFile<T>(string filePath, bool isAsync = false, Action<T> onSuccess = null, Action onFailure = null)
         {
             if (isAsync)
             {
-                ReadDataAsync<T>(_FilePath, _callBackSuccess, _callBackFailure);
+                ReadDataAsync<T>(filePath, onSuccess, onFailure);
                 return;
             }
 
             FileStream file;
 
-            if (!File.Exists(_FilePath))
+            if (!File.Exists(filePath))
             {
-                if (_callBackFailure != null)
-                    _callBackFailure.Invoke();
+                if (onFailure != null)
+                    onFailure.Invoke();
 
                 return;
             }
             else
-                file = File.OpenRead(_FilePath);
+                file = File.OpenRead(filePath);
 
             BinaryFormatter bf = new BinaryFormatter();
-            T _data = (T)bf.Deserialize(file);
+            T data = (T)bf.Deserialize(file);
             file.Close();
 
-            if (_callBackSuccess != null)
-                _callBackSuccess.Invoke(_data);
+            if (onSuccess != null)
+                onSuccess.Invoke(data);
         }
 
         #region Async Methods
-        private static async Task ReadTextAsync(string _FilePath, Action<string> _callBackSuccess = null)
+        private static async Task ReadTextAsync(string filePath, Action<string> onSuccess = null)
         {
-            StreamReader reader = new StreamReader(_FilePath);
-            string _data = await reader.ReadToEndAsync();
+            StreamReader reader = new StreamReader(filePath);
+            string data = await reader.ReadToEndAsync();
             reader.Close();
 
-            if (_callBackSuccess != null)
-                _callBackSuccess.Invoke(_data);
+            if (onSuccess != null)
+                onSuccess.Invoke(data);
         }
 
-        private static async Task ReadDataAsync<T>(string _FilePath, Action<T> _callBackSuccess = null, Action _callBackFailure = null)
+        private static async Task ReadDataAsync<T>(string filePath, Action<T> onSuccess = null, Action onFailure = null)
         {
-            if (!File.Exists(_FilePath))
+            if (!File.Exists(filePath))
             {
-                if (_callBackFailure != null)
-                    _callBackFailure.Invoke();
+                if (onFailure != null)
+                    onFailure.Invoke();
             }
             else
             {
                 byte[] result;
 
-                using (FileStream SourceStream = File.Open(_FilePath, FileMode.Open))
+                using (FileStream SourceStream = File.Open(filePath, FileMode.Open))
                 {
                     result = new byte[SourceStream.Length];
                     await SourceStream.ReadAsync(result, 0, (int)SourceStream.Length);
                 }
 
                 BinaryFormatter bf = new BinaryFormatter();
-                T _data;
+                T data;
 
                 using (MemoryStream ms = new MemoryStream(result))
                 {
-                    _data = (T)bf.Deserialize(ms);
+                    data = (T)bf.Deserialize(ms);
                 }
 
-                if (_callBackSuccess != null)
-                    _callBackSuccess.Invoke(_data);
+                if (onSuccess != null)
+                    onSuccess.Invoke(data);
             }
         }
 
-        private static async Task WriteTextAsync(string _FilePath, string _data, Action _callBackSuccess = null)
+        private static async Task WriteTextAsync(string filePath, string data, Action onSuccess = null)
         {
-            StreamWriter writer = new StreamWriter(_FilePath, false);
-            await writer.WriteAsync(_data);
+            StreamWriter writer = new StreamWriter(filePath, false);
+            await writer.WriteAsync(data);
             writer.Close();
 
-            if (_callBackSuccess != null)
-                _callBackSuccess.Invoke();
+            if (onSuccess != null)
+                onSuccess.Invoke();
         }
 
-        private static async Task WriteBinaryAsync<T>(string _FilePath, T _data, bool canOverwrite = true, Action _callBackSuccess = null, Action _callBackFailure = null)
+        private static async Task WriteBinaryAsync<T>(string filePath, T data, bool canOverwrite = true, Action onSuccess = null, Action onFailure = null)
         {
-            if (File.Exists(_FilePath))
+            if (File.Exists(filePath))
             {
-                if (!canOverwrite && _callBackFailure != null)
+                if (!canOverwrite && onFailure != null)
                 {
-                    _callBackFailure.Invoke();
+                    onFailure.Invoke();
                     return;
                 }
             }
@@ -130,106 +130,106 @@ namespace core
 
             using (MemoryStream ms = new MemoryStream())
             {
-                bf.Serialize(ms, _data);
+                bf.Serialize(ms, data);
                 result = ms.ToArray();
             }
 
-            using (FileStream fs = new FileStream(_FilePath, FileMode.OpenOrCreate, FileAccess.Write))
+            using (FileStream fs = new FileStream(filePath, FileMode.OpenOrCreate, FileAccess.Write))
             {
                 await fs.WriteAsync(result, 0, result.Length);
             }
 
-            if (_callBackSuccess != null)
-                _callBackSuccess.Invoke();
+            if (onSuccess != null)
+                onSuccess.Invoke();
         }
 
         #endregion
 
-        public static void WriteDataToFile(string _FilePath, string _data, bool canOverwrite = true, bool isAsync = false, Action _callBackSuccess = null, Action _callBackFailure = null)
+        public static void WriteDataToFile(string filePath, string data, bool canOverwrite = true, bool isAsync = false, Action onSuccess = null, Action onFailure = null)
         {
-            if (File.Exists(_FilePath) && !canOverwrite)
+            if (File.Exists(filePath) && !canOverwrite)
             {
-                if (_callBackFailure != null)
-                    _callBackFailure.Invoke();
+                if (onFailure != null)
+                    onFailure.Invoke();
 
                 return;
             }
 
             if (!isAsync)
             {
-                StreamWriter writer = new StreamWriter(_FilePath, false);
-                writer.Write(_data);
+                StreamWriter writer = new StreamWriter(filePath, false);
+                writer.Write(data);
                 writer.Close();
 
-                if (_callBackSuccess != null)
-                    _callBackSuccess.Invoke();
+                if (onSuccess != null)
+                    onSuccess.Invoke();
             }
             else
-                WriteTextAsync(_FilePath, _data, _callBackSuccess);
+                WriteTextAsync(filePath, data, onSuccess);
         }
 
-        public static void WriteDataToFile<T>(string _FilePath, T _data, bool canOverwrite = true, bool isAsync = false, Action _callBackSuccess = null, Action _callBackFailure = null)
+        public static void WriteDataToFile<T>(string filePath, T data, bool canOverwrite = true, bool isAsync = false, Action onSuccess = null, Action onFailure = null)
         {
             if (isAsync)
             {
-                WriteBinaryAsync<T>(_FilePath, _data, canOverwrite, _callBackSuccess, _callBackFailure);
+                WriteBinaryAsync<T>(filePath, data, canOverwrite, onSuccess, onFailure);
                 return;
             }
 
             FileStream file;
 
-            if (File.Exists(_FilePath))
+            if (File.Exists(filePath))
             {
                 if (canOverwrite)
-                    file = File.OpenRead(_FilePath);
+                    file = File.OpenRead(filePath);
                 else
                 {
-                    if (_callBackFailure != null)
-                        _callBackFailure.Invoke();
+                    if (onFailure != null)
+                        onFailure.Invoke();
 
                     return;
                 }
             }
             else
-                file = File.Create(_FilePath);
+                file = File.Create(filePath);
 
             BinaryFormatter bf = new BinaryFormatter();
-            bf.Serialize(file, _data);
+            bf.Serialize(file, data);
             file.Close();
 
-            if (_callBackSuccess != null)
-                _callBackSuccess.Invoke();
+            if (onSuccess != null)
+                onSuccess.Invoke();
         }
 
-        public static void ReadJSONFromFile<T>(string _FilePath, bool isAsync, Action<T> _callBackSuccess = null, Action _callBackFailure = null)
+        public static void ReadJSONFromFile<T>(string filePath, bool isAsync, Action<T> onSuccess = null, Action onFailure = null)
         {
-            ReadDataFromFile(_FilePath, isAsync, (string _data) =>
+            ReadDataFromFile(filePath, isAsync, (string data) =>
             {
-                if (_callBackSuccess != null)
-                    _callBackSuccess.Invoke(ParseFromJSON<T>(_data));
-            }, _callBackFailure);
+                if (onSuccess != null)
+                    onSuccess.Invoke(ParseFromJSON<T>(data));
+            }, onFailure);
         }
 
-        public static void WriteJSONToFile<T>(string _FilePath, T _data, bool canOverwrite = true, bool isAsync = false, Action _callBackSuccess = null, Action _callBackFailure = null)
+        public static void WriteJSONToFile<T>(string filePath, T data, bool canOverwrite = true, bool isAsync = false, Action onSuccess = null, Action onFailure = null)
         {
-            string _dataParsed = ParseToJSON(_data);
+            string dataParsed = ParseToJSON(data);
 
-            WriteDataToFile(_FilePath, _dataParsed, canOverwrite, isAsync, () =>
+            WriteDataToFile(filePath, dataParsed, canOverwrite, isAsync, () =>
             {
-                if (_callBackSuccess != null)
-                    _callBackSuccess.Invoke();
+                if (onSuccess != null)
+                    onSuccess.Invoke();
 
-            }, _callBackFailure);
+            }, onFailure);
         }
 
-        public static string ParseToJSON<T>(T _data)
+        public static string ParseToJSON<T>(T data)
         {
-            return JsonUtility.ToJson(_data);
+            return JsonUtility.ToJson(data);
         }
 
-        public static T ParseFromJSON<T>(string _data)
+        public static T ParseFromJSON<T>(string data)
         {
-            return JsonUtility.FromJson<T>(_data);
+            return JsonUtility.FromJson<T>(data);
         }
 
         // Convert an object to a byte array
@@ -257,17 +257,17 @@ namespace core
             return obj;
         }
 
-        public static string DataToBinaryString<T>(T _originalData)
+        public static string DataToBinaryString<T>(T originalData)
         {
-            byte[] _dataBytes = IO.ObjectToByteArray(_originalData);
-            string _dataParse = BitConverter.ToString(_dataBytes);
+            byte[] dataBytes = IO.ObjectToByteArray(originalData);
+            string dataParse = BitConverter.ToString(dataBytes);
 
-            return _dataParse;
+            return dataParse;
         }
 
-        public static T BinaryStringToData<T>(string _byteStringData)
+        public static T BinaryStringToData<T>(string byteStringData)
         {
-            byte[] data = Array.ConvertAll<string, byte>(_byteStringData.Split('-'), s => Convert.ToByte(s, 16));
+            byte[] data = Array.ConvertAll<string, byte>(byteStringData.Split('-'), s => Convert.ToByte(s, 16));
             return IO.ByteArrayToObject<T>(data);
         }
     }

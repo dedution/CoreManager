@@ -17,13 +17,13 @@ namespace core
         private static ModuleManager ModuleManager = new ModuleManager();
 
         // Player stays on the side
-        private static GameActor _playerReference;
+        private static GameActor playerReference;
 
         // TODO: Set player reference in a function
         public static GameActor m_PlayerReference
         {
-            get { return _playerReference; }
-            set { _playerReference = value; }
+            get { return playerReference; }
+            set { playerReference = value; }
         }
 
         private static bool m_GamePaused = false;
@@ -58,26 +58,26 @@ namespace core
         }
 
         // TODO: DEPRECATE THIS?
-        public static Coroutine RunCoroutine(IEnumerator _task)
+        public static Coroutine RunCoroutine(IEnumerator task)
         {
-            return coreMonoObject.StartCoroutine(_task);
+            return coreMonoObject.StartCoroutine(task);
         }
 
-        public static void StopCoroutine(Coroutine _task)
+        public static void StopCoroutine(Coroutine task)
         {
-            coreMonoObject.StopCoroutine(_task);
+            coreMonoObject.StopCoroutine(task);
         }
 
         public static T CreateBehaviorOnDummy<T>() where T : Component
         {
-            var _behavior = coreMonoObject.gameObject.AddComponent<T>();
-            return _behavior;
+            var behavior = coreMonoObject.gameObject.AddComponent<T>();
+            return behavior;
         }
 
         // Safer way to use logic that interacts with modules without worrying if module even exists
         // Example how to use:
-        // ActOnModule((ModuleName _ref) => {_ref.Hello();});
-        public static void ActOnModule<T>(Action<T> _logic, bool forced = false, bool required = false)
+        // ActOnModule((ModuleName module) => {module.Hello();});
+        public static void ActOnModule<T>(Action<T> logic, bool forced = false, bool required = false)
         {
             if (!ModuleManager.isReady && !forced)
             {
@@ -85,10 +85,10 @@ namespace core
                 return;
             }
 
-            T _module = GetLoadedModule<T>();
+            T module = GetLoadedModule<T>();
 
-            if (!ReferenceEquals(_logic, null) && !ReferenceEquals(_module, null))
-                _logic(_module);
+            if (!ReferenceEquals(logic, null) && !ReferenceEquals(module, null))
+                logic(module);
             else if (required)
                 Utils.ForceCrash(ForcedCrashCategory.MonoAbort);
             else
@@ -97,8 +97,8 @@ namespace core
 
         private static T GetLoadedModule<T>()
         {
-            var _obj = ModuleManager.FindModule<T>();
-            return (T)_obj;
+            var module = ModuleManager.FindModule<T>();
+            return (T)module;
         }
     }
 }

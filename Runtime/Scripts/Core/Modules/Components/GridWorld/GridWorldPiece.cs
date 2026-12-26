@@ -28,8 +28,8 @@ namespace Generation.DynamicGrid
         protected override void onStart()
         {
             // Register to manager, only after save data is loaded
-            Vector3 _newposition = SaveSystem_GetData("position", transform.position);
-            transform.position = _newposition;
+            Vector3 savedPosition = SaveSystem_GetData("position", transform.position);
+            transform.position = savedPosition;
             
             if(AutoRegisterPiece)
                 RegisterPieceOnGridWorld();
@@ -37,13 +37,13 @@ namespace Generation.DynamicGrid
 
         public void RegisterPieceOnGridWorld()
         {
-            ActOnModule((GridWorldModule _ref) => { _ref.GridWorld_AddChunk(this); });
+            ActOnModule((GridWorldModule module) => { module.GridWorld_AddChunk(this); });
         }
 
-        public void UpdateChunkPosition(Vector3 _newPosition)
+        public void UpdateChunkPosition(Vector3 newPosition)
         {
-            transform.position = _newPosition;
-            SaveSystem_SetData("position", _newPosition);
+            transform.position = newPosition;
+            SaveSystem_SetData("position", newPosition);
         }
     }
 }

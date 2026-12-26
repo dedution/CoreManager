@@ -10,16 +10,16 @@ namespace core.utils
 {
     public class GameUtils
     {
-        //Include static functions not only for external use but easy callbacks with game systems 
+        // Include static functions not only for external use but easy callbacks with game systems 
         public static void TestFunction()
         {
             
         }
 
-        public static float CalculateFOV(int _horVer, float _camAspect)
+        public static float CalculateFOV(int horizontalFov, float cameraAspect)
         {
-            float hFOVrad = _horVer * Mathf.Deg2Rad;
-            float camH = Mathf.Tan(hFOVrad * 0.5f) / _camAspect;
+            float hFOVrad = horizontalFov * Mathf.Deg2Rad;
+            float camH = Mathf.Tan(hFOVrad * 0.5f) / cameraAspect;
             float vFOVrad = Mathf.Tan(camH) * 2f;
             return vFOVrad * Mathf.Rad2Deg;
         }
@@ -32,15 +32,15 @@ namespace core.utils
 
         public static void StartTimer(string timerID, float duration, bool useUnscaledTime, Action onTimerEnd)
         {
-            ActOnModule((TimeModule _ref) => {
-                _ref.StartTimer(timerID, duration, useUnscaledTime, onTimerEnd);
+            ActOnModule((TimeModule module) => {
+                module.StartTimer(timerID, duration, useUnscaledTime, onTimerEnd);
             });
         }
 
         public static void StopTimer(string timerID)
         {
-            ActOnModule((TimeModule _ref) => {
-                _ref.StopTimer(timerID);
+            ActOnModule((TimeModule module) => {
+                module.StopTimer(timerID);
             });
         }
 
@@ -48,8 +48,8 @@ namespace core.utils
         {
             float time = 0f;
 
-            ActOnModule((TimeModule _ref) => {
-                time = _ref.GetTimeRemaining(timerID);
+            ActOnModule((TimeModule module) => {
+                time = module.GetTimeRemaining(timerID);
             });
 
             return time;
@@ -94,9 +94,9 @@ namespace core.utils
             return verticalFOV;
         }
 
-        public static void SetGameSpeed(float _targetSpeed)
+        public static void SetGameSpeed(float targetSpeed)
         {
-            Time.timeScale = _targetSpeed;
+            Time.timeScale = targetSpeed;
             Time.fixedDeltaTime = 0.02F * Time.timeScale;
         }
 

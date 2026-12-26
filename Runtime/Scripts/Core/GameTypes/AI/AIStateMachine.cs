@@ -18,20 +18,20 @@ namespace core.AI
 
         public T NPC;
 
-        public AIStateMachine(T _npc)
+        public AIStateMachine(T npc)
         {
-            NPC = _npc;
+            NPC = npc;
             currentState = null;
         }
 
-        public void ChangeState(State<T> _newState)
+        public void ChangeState(State<T> newState)
         {
-            if (_newState != null)
+            if (newState != null)
             {
                 if (currentState != null)
                     currentState.ExitState(NPC);
 
-                currentState = _newState;
+                currentState = newState;
 
                 currentState.EnterState(NPC);
             }
@@ -46,8 +46,8 @@ namespace core.AI
 
     public abstract class State<T>
     {
-        public abstract void EnterState(T _npc);
-        public abstract void ExitState(T _npc);
-        public abstract void UpdateState(T _npc);
+        public abstract void EnterState(T npc);
+        public abstract void ExitState(T npc);
+        public abstract void UpdateState(T npc);
     }
 }

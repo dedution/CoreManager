@@ -39,10 +39,10 @@ namespace core.debug
         {
             if (param.ContainsKey("isMenuOpen"))
             {
-                bool _isMenuOpen = (bool)param["isMenuOpen"];
-                consoleInput.onToggleMenu(_isMenuOpen);
-                consoleLogger.onToggleMenu(_isMenuOpen);
-                UpdateMasksVisibility(_isMenuOpen);
+                bool isMenuOpen = (bool)param["isMenuOpen"];
+                consoleInput.onToggleMenu(isMenuOpen);
+                consoleLogger.onToggleMenu(isMenuOpen);
+                UpdateMasksVisibility(isMenuOpen);
             }
         }
 

@@ -101,20 +101,20 @@ namespace core.gameplay
             end = center - dir * (height * 0.5f - r);
         }
 
-        public bool CheckCollision(HitboxComponent _other)
+        public bool CheckCollision(HitboxComponent other)
         {
             ToWorldSpaceCapsule(out float3 myStart, out float3 myEnd, out float myRadius);
-            _other.ToWorldSpaceCapsule(out float3 otherStart, out float3 otherEnd, out float otherRadius);
+            other.ToWorldSpaceCapsule(out float3 otherStart, out float3 otherEnd, out float otherRadius);
             SegmentSegmentCPA(myStart, myEnd, otherStart, otherEnd, out float3 C0, out float3 C1, out bool parallel);
 
             float distance = math.length(C1 - C0);
             return distance <= myRadius + otherRadius;
         }
 
-        public bool CheckCollision(Vector3 _point, float customRadius = 0.01f)
+        public bool CheckCollision(Vector3 point, float customRadius = 0.01f)
         {
             ToWorldSpaceCapsule(out float3 myStart, out float3 myEnd, out float myRadius);
-            SegmentSegmentCPA(myStart, myEnd, _point, _point, out float3 C0, out float3 C1, out bool parallel);
+            SegmentSegmentCPA(myStart, myEnd, point, point, out float3 C0, out float3 C1, out bool parallel);
 
             float distance = math.length(C1 - C0);
             return distance <= myRadius + customRadius;

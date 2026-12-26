@@ -12,19 +12,19 @@ namespace core.AI
         {
         }
 
-        public override void EnterState(CharacterActor _npc)
+        public override void EnterState(CharacterActor npc)
         {
-            Debug.Log(_npc.gameObject.name + " entered Default State.");
+            Debug.Log(npc.gameObject.name + " entered Default State.");
         }
 
-        public override void ExitState(CharacterActor _npc)
+        public override void ExitState(CharacterActor npc)
         {
-            Debug.Log(_npc.gameObject.name + " exited Default State.");
+            Debug.Log(npc.gameObject.name + " exited Default State.");
         }
 
-        public override void UpdateState(CharacterActor _npc)
+        public override void UpdateState(CharacterActor npc)
         {
-            //Debug.Log(_npc.gameObject.name + " updating default State.");
+            //Debug.Log(npc.gameObject.name + " updating default State.");
         }
     }
 }

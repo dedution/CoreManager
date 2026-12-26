@@ -122,13 +122,13 @@ public class AutomaticGUID : Editor
 
             fix = (obj) =>
             {
-                GameActor _actor = obj.GetComponent<GameActor>();
+                GameActor actor = obj.GetComponent<GameActor>();
 
                 // If was successful
-                if (_actor)
+                if (actor)
                 {
                     // Generate GUID
-                    _actor.saveDataParameters.GenerateGUID();
+                    actor.saveDataParameters.GenerateGUID();
                     EditorUtility.SetDirty(obj);
                     ++changes;
                     hasChanges = true;

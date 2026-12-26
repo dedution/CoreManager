@@ -54,15 +54,15 @@ namespace core.modules
             CoroutineRunner.StartCoroutine(AsyncLoadAudioPack(audioPackPath));
         }
 
-        private static IEnumerator AsyncLoadAudioPack(string _path)
+        private static IEnumerator AsyncLoadAudioPack(string path)
         {
-            if(!File.Exists(_path))
+            if(!File.Exists(path))
             {
                 Debug.LogWarning("Audio data not found!");
                 yield break;
             }
 
-            var bundleLoadRequest = AssetBundle.LoadFromFileAsync(_path);
+            var bundleLoadRequest = AssetBundle.LoadFromFileAsync(path);
             yield return bundleLoadRequest;
 
             var myLoadedAssetBundle = bundleLoadRequest.assetBundle;
@@ -77,24 +77,24 @@ namespace core.modules
             var audioConfigLR = myLoadedAssetBundle.LoadAssetAsync<TextAsset>("audio");
             yield return audioConfigLR;
 
-            TextAsset _audioconfig = audioConfigLR.asset as TextAsset;
+            TextAsset audioConfig = audioConfigLR.asset as TextAsset;
 
-            if (_audioconfig == null)
+            if (audioConfig == null)
             {
                 Debug.LogError("Audio config reading failed!");
                 yield break;
             }
 
-            AudioData _audioData = JsonUtility.FromJson<AudioData>(_audioconfig.text);
+            AudioData manifest = JsonUtility.FromJson<AudioData>(audioConfig.text);
 
-            foreach(string _clipID in _audioData.audioclips)
+            foreach(string clipID in manifest.audioclips)
             {
-                var assetLoadRequest = myLoadedAssetBundle.LoadAssetAsync<AudioClip>(_clipID);
+                var assetLoadRequest = myLoadedAssetBundle.LoadAssetAsync<AudioClip>(clipID);
                 yield return assetLoadRequest;
 
-                AudioClip _audioClip = assetLoadRequest.asset as AudioClip;
+                AudioClip audioClip = assetLoadRequest.asset as AudioClip;
 
-                LoadedAudioData[_clipID] = _audioClip;
+                LoadedAudioData[clipID] = audioClip;
             }
             
             myLoadedAssetBundle.Unload(false);
@@ -116,7 +116,7 @@ namespace core.modules
             }
         }
 
-        private static void ConfigNewASource(AudioSource _source)
+        private static void ConfigNewASource(AudioSource source)
         {
             
         }
@@ -139,47 +139,47 @@ namespace core.modules
 
         public static void ResetAudio(int IDx)
         {
-            AudioSource _s = AudioSourcePool[IDx];
-            _s.Stop();
-            ConfigNewASource(_s);
+            AudioSource source = AudioSourcePool[IDx];
+            source.Stop();
+            ConfigNewASource(source);
         }
 
-        public static void ResetAudio(AudioSource _source)
+        public static void ResetAudio(AudioSource source)
         {
-            _source.Stop();
-            ConfigNewASource(_source);
+            source.Stop();
+            ConfigNewASource(source);
         }
 
-        public static AudioSource PlayAudio(AudioClip _clip, Vector3 _audioPosition = new Vector3(), bool _isLoop = false, bool _is2D = true)
+        public static AudioSource PlayAudio(AudioClip clip, Vector3 audioPosition = new Vector3(), bool isLoop = false, bool is2D = true)
         {
-            AudioSource _s = GetNextAudio();
-            _s.clip = _clip;
-            _s.loop = _isLoop;
-            _s.transform.position = _audioPosition;
-            _s.Play();
+            AudioSource source = GetNextAudio();
+            source.clip = clip;
+            source.loop = isLoop;
+            source.transform.position = audioPosition;
+            source.Play();
 
-            return _s;
+            return source;
         }
 
-        public static AudioSource PlayAudio(string _clipID, Vector3 _audioPosition = new Vector3(), bool _isLoop = false)
+        public static AudioSource PlayAudio(string clipID, Vector3 audioPosition = new Vector3(), bool isLoop = false)
         {
-            if(!LoadedAudioData.ContainsKey(_clipID))
+            if(!LoadedAudioData.ContainsKey(clipID))
                 return null;
 
-            AudioSource _s = GetNextAudio();
-            _s.clip = LoadedAudioData[_clipID];
-            _s.loop = _isLoop;
-            _s.transform.position = _audioPosition;
-            _s.Play();
+            AudioSource source = GetNextAudio();
+            source.clip = LoadedAudioData[clipID];
+            source.loop = isLoop;
+            source.transform.position = audioPosition;
+            source.Play();
 
-            return _s;
+            return source;
         }
 
         public static AudioSource GetNextAudio()
         {
-            AudioSource _s = AudioSourcePool[AudioSourcePoolID];
+            AudioSource source = AudioSourcePool[AudioSourcePoolID];
             MoveNextPool();
-            return _s;
+            return source;
         }
     }
 

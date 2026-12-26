@@ -91,24 +91,24 @@ namespace core.gameplay
             // State classes need to be formated as follows: 
             // CharName_State_StateName
             
-            ActOnModule((AIModule _ref) => {
-                m_characterStates = _ref.GetRegisteredAIStates(this);
+            ActOnModule((AIModule module) => {
+                m_characterStates = module.GetRegisteredAIStates(this);
             });
 
             // States where loaded via another AI of the same type
             if(m_characterStates.Count > 0)
                 return;
 
-            foreach (State<CharacterActor> _state in InstantiateStates<State<CharacterActor>>())
+            foreach (State<CharacterActor> state in InstantiateStates<State<CharacterActor>>())
             {
                 // Reformat state class name to simplify it
-                string stateName = _state.GetType().Name;
+                string stateName = state.GetType().Name;
                 stateName = stateName.Replace(GetStatePrefix(), "");
-                m_characterStates.Add(stateName, _state);
+                m_characterStates.Add(stateName, state);
             }
 
-            ActOnModule((AIModule _ref) => {
-                _ref.RegisterAIStates(this);
+            ActOnModule((AIModule module) => {
+                module.RegisterAIStates(this);
             });
         }
 
@@ -143,9 +143,9 @@ namespace core.gameplay
             return instances;
         }
 
-        protected State<CharacterActor> GetStateByName(string _stateName)
+        protected State<CharacterActor> GetStateByName(string stateName)
         {
-            return m_characterStates.ContainsKey(_stateName) ? m_characterStates[_stateName] : null;
+            return m_characterStates.ContainsKey(stateName) ? m_characterStates[stateName] : null;
         }
     }
 }

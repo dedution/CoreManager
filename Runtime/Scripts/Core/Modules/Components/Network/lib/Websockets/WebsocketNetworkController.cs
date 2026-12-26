@@ -21,9 +21,9 @@ namespace core.modules.networking
                 Send(e.RawData); */
         }
 
-        public void SendMessage(byte[] _rawData)
+        public void SendMessage(byte[] rawData)
         {
-            Send(_rawData);
+            Send(rawData);
         }
     }
 

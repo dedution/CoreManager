@@ -30,31 +30,31 @@ namespace core
         private bool isConfigurationLoaded = false;
         public bool isReady = false;
         private const string CONFIGFILENAME = "module_config.json";
-        private const string CONFIGRESOURCEPATH = "modules/module_config";
+        private const string CONFIGRESOURCEPATH = "Modules/module_config";
         private const string CONFIGRESOURCESFOLDER = "Resources/modules";
 
         public ModuleManager()
         {
             ModulesConfiguration.Modules = new List<string>();
 
-            TextAsset _config = Resources.Load<TextAsset>(CONFIGRESOURCEPATH);
-            if (_config != null)
-                ProcessConfig(JsonUtility.FromJson<ModuleConfig>(_config.text));
+            TextAsset config = Resources.Load<TextAsset>(CONFIGRESOURCEPATH);
+            if (config != null)
+                ProcessConfig(JsonUtility.FromJson<ModuleConfig>(config.text));
         }
 
         public void SaveCurrentConfig()
         {
             ModulesConfiguration.Modules.Clear();
 
-            foreach (Type _type in activeModules.Keys)
-                ModulesConfiguration.Modules.Add(_type.ToString());
+            foreach (Type type in activeModules.Keys)
+                ModulesConfiguration.Modules.Add(type.ToString());
 
             isConfigurationLoaded = true;
 
 #if UNITY_EDITOR
-            string _modulePath = GetModuleConfigAssetPath();
-            Directory.CreateDirectory(Path.GetDirectoryName(_modulePath));
-            File.WriteAllText(_modulePath, JsonUtility.ToJson(ModulesConfiguration));
+            string modulePath = GetModuleConfigAssetPath();
+            Directory.CreateDirectory(Path.GetDirectoryName(modulePath));
+            File.WriteAllText(modulePath, JsonUtility.ToJson(ModulesConfiguration));
             UnityEditor.AssetDatabase.Refresh();
 #else
             Logger.Warn(GetType().Name, "Module config can only be saved to Resources while running in the Unity Editor.");
@@ -68,9 +68,9 @@ namespace core
         }
 #endif
 
-        private void ProcessConfig(ModuleConfig _data)
+        private void ProcessConfig(ModuleConfig data)
         {
-            ModulesConfiguration = _data;
+            ModulesConfiguration = data;
             if (ModulesConfiguration.Modules == null)
                 ModulesConfiguration.Modules = new List<string>();
 
@@ -82,9 +82,9 @@ namespace core
             Logger.Info(GetType().Name, "Initialized Module Controller!");
 
             // Instantiate modules
-            foreach (BaseModule _module in InstantiateModules<BaseModule>())
+            foreach (BaseModule module in InstantiateModules<BaseModule>())
             {
-                activeModules.Add(_module.Module_GetType(), _module);
+                activeModules.Add(module.Module_GetType(), module);
             }
 
             // Save current config is it wasnt before
@@ -94,12 +94,12 @@ namespace core
             }
 
             // Initialize active modules
-            foreach (string _typeString in ModulesConfiguration.Modules)
+            foreach (string typeString in ModulesConfiguration.Modules)
             {
-                var _module = activeModules[Type.GetType(_typeString)];
-                coreMonoObject.unity_GUIDelegate += _module.OnGUI;
-                coreMonoObject.unity_UpdateDelegate += _module.UpdateModule;
-                _module.onInitialize();
+                var module = activeModules[Type.GetType(typeString)];
+                coreMonoObject.unity_GUIDelegate += module.OnGUI;
+                coreMonoObject.unity_UpdateDelegate += module.UpdateModule;
+                module.onInitialize();
             }
 
             isReady = true;
@@ -108,16 +108,16 @@ namespace core
 
         public T FindModule<T>()
         {
-            var _type = typeof(T);
-            var _obj = activeModules[_type];
+            var type = typeof(T);
+            var module = activeModules[type];
 
-            if (ReferenceEquals(_obj, null))
+            if (ReferenceEquals(module, null))
             {
-                Logger.Error(GetType().Name, "Couldn't find loaded module: " + _type);
+                Logger.Error(GetType().Name, "Couldn't find loaded module: " + type);
                 return default(T);
             }
 
-            return (T)Convert.ChangeType(_obj, _type);
+            return (T)Convert.ChangeType(module, type);
         }
 
         private List<Type> SearchTypeInNamespace<T>()

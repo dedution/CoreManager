@@ -26,13 +26,13 @@ namespace core.modules
             SetAssetConfiguration(m_GameActionAsset);
         }
         
-        private static void SetAssetConfiguration(InputActionAsset _asset, string _currentActionMap = "Player")
+        private static void SetAssetConfiguration(InputActionAsset asset, string currentActionMap = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
             // Set the action asset
-            m_PlayerInput.actions = _asset;
+            m_PlayerInput.actions = asset;
             m_PlayerInput.actions.Enable();
 
             // Refresh maps otherwise weird behavior may happen on first input
@@ -42,7 +42,7 @@ namespace core.modules
                 map.Disable();
             }
 
-            SwitchCurrentMap(_currentActionMap);
+            SwitchCurrentMap(currentActionMap);
         }
 
         public static string GetCurrentScheme()
@@ -61,24 +61,24 @@ namespace core.modules
             return m_PlayerInput.currentControlScheme == "Gamepad";
         }
 
-        public static InputActionAsset LoadActionAssetConfiguration(string _asset, string _currentActionMap = "Player", bool useAsync = false)
+        public static InputActionAsset LoadActionAssetConfiguration(string asset, string currentActionMap = "Player", bool useAsync = false)
         {
-            InputActionAsset _inputdata = Resources.Load<InputActionAsset>(_asset);
+            InputActionAsset inputData = Resources.Load<InputActionAsset>(asset);
 
-            if (_inputdata != null)
-                return _inputdata;
+            if (inputData != null)
+                return inputData;
             else
-                Debug.LogWarning($"[RESOURCES] Input Asset {_asset} not found!");
+                Debug.LogWarning($"[RESOURCES] Input Asset {asset} not found!");
             return null;
         }
 
-        public static void SwitchCurrentMap(string _map)
+        public static void SwitchCurrentMap(string map)
         {
             if (m_PlayerInput == null)
                 return;
 
             // Set the action asset
-            m_PlayerInput.SwitchCurrentActionMap(_map);
+            m_PlayerInput.SwitchCurrentActionMap(map);
         }
 
         public static string GetCurrentMap()
@@ -98,107 +98,107 @@ namespace core.modules
         }
 
         /* button was pressed or is held */
-        public static void onActionHold(string _action, Action<InputAction.CallbackContext> _logicAction, string _map = "Player")
+        public static void onActionHold(string action, Action<InputAction.CallbackContext> logicAction, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                m_PlayerInput.actions.FindActionMap(_map)[_action].performed += _logicAction;
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                m_PlayerInput.actions.FindActionMap(map)[action].performed += logicAction;
         }
 
-        public static void UnsubscribeToActionHold(string _action, Action<InputAction.CallbackContext> _logicAction, string _map = "Player")
+        public static void UnsubscribeToActionHold(string action, Action<InputAction.CallbackContext> logicAction, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                m_PlayerInput.actions.FindActionMap(_map)[_action].performed -= _logicAction;
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                m_PlayerInput.actions.FindActionMap(map)[action].performed -= logicAction;
         }
 
         /* button was pressed */
-        public static void onActionPressed(string _action, Action<InputAction.CallbackContext> _logicAction, string _map = "Player")
+        public static void onActionPressed(string action, Action<InputAction.CallbackContext> logicAction, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                m_PlayerInput.actions.FindActionMap(_map)[_action].started += _logicAction;
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                m_PlayerInput.actions.FindActionMap(map)[action].started += logicAction;
         }
 
         /* button was released */
-        public static void onActionReleased(string _action, Action<InputAction.CallbackContext> _logicAction, string _map = "Player")
+        public static void onActionReleased(string action, Action<InputAction.CallbackContext> logicAction, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                m_PlayerInput.actions.FindActionMap(_map)[_action].canceled += _logicAction;
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                m_PlayerInput.actions.FindActionMap(map)[action].canceled += logicAction;
         }
 
-        public static void UnsubscribeToActionPressed(string _action, Action<InputAction.CallbackContext> _logicAction, string _map = "Player")
+        public static void UnsubscribeToActionPressed(string action, Action<InputAction.CallbackContext> logicAction, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                m_PlayerInput.actions.FindActionMap(_map)[_action].started -= _logicAction;
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                m_PlayerInput.actions.FindActionMap(map)[action].started -= logicAction;
         }
 
-        public static void UnsubscribeToActionReleased(string _action, Action<InputAction.CallbackContext> _logicAction, string _map = "Player")
+        public static void UnsubscribeToActionReleased(string action, Action<InputAction.CallbackContext> logicAction, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                m_PlayerInput.actions.FindActionMap(_map)[_action].canceled -= _logicAction;
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                m_PlayerInput.actions.FindActionMap(map)[action].canceled -= logicAction;
         }
 
-        public static bool IsActionPressed(string _action, string _map = "Player")
+        public static bool IsActionPressed(string action, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return false;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                return m_PlayerInput.actions.FindActionMap(_map)[_action].IsPressed();
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                return m_PlayerInput.actions.FindActionMap(map)[action].IsPressed();
             else
                 return false;
         }
 
-        public static bool IsActionReleased(string _action, string _map = "Player")
+        public static bool IsActionReleased(string action, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return false;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                return m_PlayerInput.actions.FindActionMap(_map)[_action].WasReleasedThisFrame();
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                return m_PlayerInput.actions.FindActionMap(map)[action].WasReleasedThisFrame();
             else
                 return false;
         }
 
-        public static bool IsActionPressedThisFrame(string _action, string _map = "Player")
+        public static bool IsActionPressedThisFrame(string action, string map = "Player")
         {
             if (m_PlayerInput == null)
                 return false;
 
-            if (m_PlayerInput.actions.FindActionMap(_map).FindAction(_action) != null)
-                return m_PlayerInput.actions.FindActionMap(_map)[_action].WasPressedThisFrame();
+            if (m_PlayerInput.actions.FindActionMap(map).FindAction(action) != null)
+                return m_PlayerInput.actions.FindActionMap(map)[action].WasPressedThisFrame();
             else
                 return false;
         }
 
         // Read direct values from action
-        public static T ReadActionValue<T>(string _action, bool checkReleased = false, string _map = "Player", T _default = default(T)) where T : struct
+        public static T ReadActionValue<T>(string action, bool checkReleased = false, string map = "Player", T defaultValue = default(T)) where T : struct
         {
             if (m_PlayerInput == null)
                 return default;
 
-            InputAction _InputAction = m_PlayerInput.actions.FindActionMap(_map)[_action];
+            InputAction inputAction = m_PlayerInput.actions.FindActionMap(map)[action];
 
-            if (_InputAction != null && !checkReleased)
-                return _InputAction.ReadValue<T>();
+            if (inputAction != null && !checkReleased)
+                return inputAction.ReadValue<T>();
             else
-                return (_InputAction == null || _InputAction.WasReleasedThisFrame()) ? _default : _InputAction.ReadValue<T>();
+                return (inputAction == null || inputAction.WasReleasedThisFrame()) ? defaultValue : inputAction.ReadValue<T>();
         }
 
         // Here for now

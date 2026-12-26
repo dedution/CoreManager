@@ -17,8 +17,8 @@ namespace core.debug
         [Header("UI References")]
         public ScrollRect scrollRect;
         public TMP_Text logText;
-        private bool _bootedWithLines = false;
-        private bool _menuIsOpen = false;
+        private bool bootedWithLines = false;
+        private bool menuIsOpen = false;
         private Coroutine bannerRoutine;
         // private string IntroBanner = "Welcome to UTerm!";
         private const int BannerCharsPerFrame = 8;
@@ -28,7 +28,7 @@ namespace core.debug
         {
             if (logText.text.Length > 0)
             {
-                _bootedWithLines = true;
+                bootedWithLines = true;
             }
 
             // Register events for logging and clearing
@@ -39,7 +39,7 @@ namespace core.debug
 
         void OnLogUpdate(Dictionary<string, object> param)
         {
-            if (_menuIsOpen && param.ContainsKey("log_tag") && param.ContainsKey("log_output") && param.ContainsKey("log_type"))
+            if (menuIsOpen && param.ContainsKey("log_tag") && param.ContainsKey("log_output") && param.ContainsKey("log_type"))
             {
                 string log_tag = (string)param["log_tag"];
                 string log_output = (string)param["log_output"];
@@ -73,9 +73,9 @@ namespace core.debug
 
         public void onToggleMenu(bool state)
         {
-            _menuIsOpen = state;
+            menuIsOpen = state;
 
-            if (_menuIsOpen)
+            if (menuIsOpen)
             {
                 if (bannerRoutine != null)
                     StopCoroutine(bannerRoutine);
@@ -118,10 +118,10 @@ namespace core.debug
         {
             if (logText == null || scrollRect == null) return;
 
-            if (_bootedWithLines)
+            if (bootedWithLines)
             {
                 line = "\n" + line;
-                _bootedWithLines = false;
+                bootedWithLines = false;
             }
 
             logText.text += line + "\n";
@@ -154,7 +154,7 @@ namespace core.debug
 
             string intro = Console.GetIntroBanner();
             logText.text = "";
-            _bootedWithLines = false;
+            bootedWithLines = false;
 
             StringBuilder current = new StringBuilder();
             int frameCount = 0;
