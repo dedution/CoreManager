@@ -31,7 +31,7 @@ namespace core
         public bool isReady = false;
         private const string CONFIGFILENAME = "module_config.json";
         private const string CONFIGRESOURCEPATH = "Modules/module_config";
-        private const string CONFIGRESOURCESFOLDER = "Resources/modules";
+        private const string CONFIGRESOURCESFOLDER = "Resources/Modules";
 
         public ModuleManager()
         {
