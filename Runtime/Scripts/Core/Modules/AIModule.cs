@@ -34,22 +34,22 @@ namespace core.modules
             
         }
 
-        public void RegisterAIStates(CharacterActor _actor)
+        public void RegisterAIStates(CharacterActor actor)
         {
-            AISharedStates.Add(_actor.GetType().Name, _actor.m_characterStates);
+            AISharedStates.Add(actor.GetType().Name, actor.m_characterStates);
         }
 
-        public Dictionary<string, State<CharacterActor>> GetRegisteredAIStates(CharacterActor _actor)
+        public Dictionary<string, State<CharacterActor>> GetRegisteredAIStates(CharacterActor actor)
         {
-            if(AISharedStates.ContainsKey(_actor.GetType().Name))
-                return AISharedStates[_actor.GetType().Name];
+            if (AISharedStates.ContainsKey(actor.GetType().Name))
+                return AISharedStates[actor.GetType().Name];
             else
                 return new Dictionary<string, State<CharacterActor>>();
         }
 
-        private async void UpdateNavMeshAgent(NavMeshAgent navMeshAgent, Vector3 _target)
+        private async void UpdateNavMeshAgent(NavMeshAgent navMeshAgent, Vector3 target)
         {
-            navMeshAgent.SetDestination(_target);
+            navMeshAgent.SetDestination(target);
 
             while(navMeshAgent.pathPending)
                 await Task.Delay(TASKDELAYTIMEOUT); // wait 10 mil

@@ -38,7 +38,7 @@ namespace core.modules
     public class LocaleModule : BaseModule
     {
         private delegate void LocaleRefDelegate();
-        private LocaleRefDelegate LocaleManager_Update;
+        private LocaleRefDelegate Locale_Update;
 
         private Dictionary<string, string> LocalizationData = new Dictionary<string, string>();
         private const LocalizationLanguages defaultLanguage = LocalizationLanguages.English;
@@ -74,27 +74,27 @@ namespace core.modules
             GameManager.RunCoroutine(LoadLocalizationData(path));
         }
 
-        public string Locale_GetLocString(string _locID)
+        public string Locale_GetLocString(string locID)
         {
             // Return correct translation
-            if (LocalizationData.ContainsKey(_locID))
-                return LocalizationData[_locID];
+            if (LocalizationData.ContainsKey(locID))
+                return LocalizationData[locID];
             else
-                return _locID;
+                return locID;
         }
 
-        public void Locale_RegisterRef(ILocale _localRef)
+        public void Locale_RegisterRef(ILocale localRef)
         {
-            LocaleManager_Update += _localRef.UpdateLocalization;
+            Locale_Update += localRef.UpdateLocalization;
 
             // Update references if localization data is loaded
-            if(LocalIsLoaded && LocaleManager_Update != null)
-                LocaleManager_Update();
+            if(LocalIsLoaded && Locale_Update != null)
+                Locale_Update();
         }
 
-        public void Locale_UnregisterRef(ILocale _localRef)
+        public void Locale_UnregisterRef(ILocale localRef)
         {
-            LocaleManager_Update -= _localRef.UpdateLocalization;
+            Locale_Update -= localRef.UpdateLocalization;
         }
 
         IEnumerator LoadLocalizationData(string filePath)
@@ -139,9 +139,9 @@ namespace core.modules
                 dataAsJson = Encoding.UTF8.GetString(jsonStream.ToArray());
             }
             // JSON functions need to be ported over to IO
-            LocaleData _localizationData = JsonUtility.FromJson<LocaleData>(dataAsJson);
+            LocaleData localizationData = JsonUtility.FromJson<LocaleData>(dataAsJson);
 
-            foreach (LocalePair loc in _localizationData.localization)
+            foreach (LocalePair loc in localizationData.localization)
             {
                 if (loc == null || loc.id == null)
                     Debug.LogError("ERROR LOADING PIECE OF TRANSLATION! Data: " + loc.value);
@@ -153,8 +153,8 @@ namespace core.modules
             LocalIsLoaded = true;
 
             // Update references
-            if(LocaleManager_Update != null)
-                LocaleManager_Update();
+            if(Locale_Update != null)
+                Locale_Update();
         }
     }
 }

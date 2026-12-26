@@ -26,9 +26,9 @@ namespace core.modules
 
     public class WLoaderTaskLoad : BaseTask
     {
-        public WLoaderTaskLoad(LevelChunk _chunk)
+        public WLoaderTaskLoad(LevelChunk chunk)
         { 
-            m_Chunk = _chunk;
+            m_Chunk = chunk;
         }
 
         public LevelChunk m_Chunk;
@@ -57,9 +57,9 @@ namespace core.modules
 
     public class WLoaderTaskUnload : BaseTask
     {
-        public WLoaderTaskUnload(LevelChunk _chunk)
+        public WLoaderTaskUnload(LevelChunk chunk)
         { 
-            m_Chunk = _chunk;
+            m_Chunk = chunk;
         }
 
         public LevelChunk m_Chunk;
@@ -127,8 +127,8 @@ namespace core.modules
         // Probably unnecessary if checking for bad data on task creation
         public bool HasLevel(string levelID)
         {
-            bool _hasLevel = Levels.Where(level => level.levelID == levelID).Count() > 0;
-            return _hasLevel;
+            bool hasLevel = Levels.Where(level => level.levelID == levelID).Count() > 0;
+            return hasLevel;
         }
 
         public int GetLevelCount()
@@ -138,30 +138,30 @@ namespace core.modules
 
         public LevelChunk GetChunk(string levelID, string chunkID)
         {
-            WorldLevel _level = Levels.Where(level => level.levelID == levelID).ElementAt(0);
-            return _level.levelChunks.Where(chunk => chunk.chunkID == chunkID).ElementAt(0);
+            WorldLevel matchedLevel = Levels.Where(level => level.levelID == levelID).ElementAt(0);
+            return matchedLevel.levelChunks.Where(chunk => chunk.chunkID == chunkID).ElementAt(0);
         }
 
         public List<string> GetLevelChunkIDs(string levelID)
         {
-            List<string> _chunks = new List<string>();
+            List<string> chunks = new List<string>();
 
-            WorldLevel _level = Levels.Where(level => level.levelID == levelID).ElementAt(0);
-            _level.levelChunks.ForEach(chunk => _chunks.Add(chunk.chunkID));
+            WorldLevel matchedLevel = Levels.Where(level => level.levelID == levelID).ElementAt(0);
+            matchedLevel.levelChunks.ForEach(chunk => chunks.Add(chunk.chunkID));
             
-            return _chunks;
+            return chunks;
         }
 
         public List<string> GetLevelIDs()
         {
-            List<string> _levels = new List<string>();
+            List<string> levels = new List<string>();
 
-            foreach(WorldLevel _lvl in Levels) 
+            foreach (WorldLevel level in Levels)
             {
-                _levels.Add(_lvl.levelID);
+                levels.Add(level.levelID);
             }
 
-            return _levels;
+            return levels;
         }
     }
 
@@ -192,22 +192,22 @@ namespace core.modules
             worldConfigTest.Levels.Add(new WorldLevel("Forest", chunks));
             
             // ASYNC WRITE IN NOT TAKING INTO ACCOUNT OVERRIDING
-            string _Path = Path.Combine(Application.streamingAssetsPath, "worldconfig.json");
-            IO.WriteJSONToFile(_Path, worldConfigTest, true, true);
+            string path = Path.Combine(Application.streamingAssetsPath, "worldconfig.json");
+            IO.WriteJSONToFile(path, worldConfigTest, true, true);
         }
 
         private void LoadWorldConfig()
         {
-            string _Path = Path.Combine(Application.streamingAssetsPath, "worldconfig.json");
+            string path = Path.Combine(Application.streamingAssetsPath, "worldconfig.json");
 
             // Only load the config file if it exists
-            if(File.Exists(_Path))
-                IO.ReadJSONFromFile<WorldConfig>(_Path, false, onWorldConfigLoaded);
+            if (File.Exists(path))
+                IO.ReadJSONFromFile<WorldConfig>(path, false, onWorldConfigLoaded);
         }
 
-        private void onWorldConfigLoaded(WorldConfig _data)
+        private void onWorldConfigLoaded(WorldConfig data)
         {
-            worldConfigData = _data;
+            worldConfigData = data;
 
             if(worldConfigData.GetLevelCount() > 0) 
             {
@@ -231,8 +231,8 @@ namespace core.modules
                 return;
 
             // Adds a load task for the target chunk
-            LevelChunk _chunk = worldConfigData.GetChunk(levelID, chunkID);
-            PushNewTask(new WLoaderTaskLoad(_chunk));
+            LevelChunk chunk = worldConfigData.GetChunk(levelID, chunkID);
+            PushNewTask(new WLoaderTaskLoad(chunk));
         }
 
         public void UnloadChunk(string levelID, string chunkID)
@@ -241,8 +241,8 @@ namespace core.modules
                 return;
 
             // Adds an unload task for the target chunk
-            LevelChunk _chunk = worldConfigData.GetChunk(levelID, chunkID);
-            PushNewTask(new WLoaderTaskUnload(_chunk));
+            LevelChunk chunk = worldConfigData.GetChunk(levelID, chunkID);
+            PushNewTask(new WLoaderTaskUnload(chunk));
 
             Debug.Log("Added Chunk [" + chunkID + "] to the unload queue!");
         }

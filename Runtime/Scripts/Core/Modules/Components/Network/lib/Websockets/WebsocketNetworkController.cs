@@ -14,13 +14,6 @@ namespace core.modules.networking
 
     public class websocket_sv : WebSocketBehavior
     {
-        protected override void OnOpen()
-        {
-            // Client connected to host!
-            // Add a timer of 6 seconds to remove unidentified client
-            // GameManager.Instance.NetworkManager.NotReadyClients.Add(ID, 6f);
-        }
-
         protected override void OnMessage(MessageEventArgs e)
         {
             // Send message received to other clients

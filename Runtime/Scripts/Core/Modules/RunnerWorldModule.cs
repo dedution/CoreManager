@@ -85,13 +85,13 @@ namespace core.modules
         {
             for (int i = 0; i < m_RunnerNodes.Count; i++)
             {
-                RunnerWorldNode _previous = Runner_GetPreviousNode(i);
+                RunnerWorldNode previous = Runner_GetPreviousNode(i);
                 bool wasTeleported = false;
 
                 // If reached the end, teleport to the back of the nodes
                 if (m_RunnerNodes[i].GetPosition() < -m_NodeSize)
                 {
-                    m_RunnerNodes[i].SetPosition(_previous.GetPosition() + m_NodeSize);
+                    m_RunnerNodes[i].SetPosition(previous.GetPosition() + m_NodeSize);
                     m_RunnerNodes[i].RandomizeNode();
                     wasTeleported = true;
                 }
@@ -107,9 +107,9 @@ namespace core.modules
             return m_enabled;
         }
 
-        public void Runner_SetState(bool _state)
+        public void Runner_SetState(bool state)
         {
-            m_enabled = _state;
+            m_enabled = state;
         }
 
         public void Runner_Reset()

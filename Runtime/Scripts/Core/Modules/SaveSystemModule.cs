@@ -32,50 +32,50 @@ namespace core.modules
         public List<Type> keys;
         public List<T> values;
 
-        public void AddData(Type _key, T _value)
+        public void AddData(Type key, T value)
         {
             if (keys == null || values == null)
             {
                 keys = new List<Type>();
                 values = new List<T>();
 
-                keys.Add(_key);
-                values.Add(_value);
+                keys.Add(key);
+                values.Add(value);
             }
-            else if (keys.Contains(_key))
-                values[GetKeyID(_key)] = _value;
+            else if (keys.Contains(key))
+                values[GetKeyID(key)] = value;
             else
             {
-                keys.Add(_key);
-                values.Add(_value);
+                keys.Add(key);
+                values.Add(value);
             }
         }
 
-        public bool ContainsKey(Type _key)
+        public bool ContainsKey(Type key)
         {
             if (keys != null)
-                return keys.Contains(_key);
+                return keys.Contains(key);
             else
                 return false;
         }
 
-        private int GetKeyID(Type _key)
+        private int GetKeyID(Type key)
         {
-            int id = keys.IndexOf(_key);
+            int id = keys.IndexOf(key);
             return id;
         }
 
-        public T GetData(Type _key, T _defaultData)
+        public T GetData(Type key, T defaultData)
         {
-            if (keys != null && keys.Contains(_key))
-                return values[GetKeyID(_key)];
+            if (keys != null && keys.Contains(key))
+                return values[GetKeyID(key)];
             else
-                return _defaultData;
+                return defaultData;
         }
 
-        public T GetData(Type _key)
+        public T GetData(Type key)
         {
-            return values[GetKeyID(_key)];
+            return values[GetKeyID(key)];
         }
     }
 
@@ -99,9 +99,6 @@ namespace core.modules
         private void SaveSystem_SaveConfigData()
         {
             // Has to be async and have a saving state lockup
-
-            // Use the EventManager to trigger this information to the necessary places
-            //EventManager.TriggerEvent("SubtitleManager", new Dictionary<string, object> { { "SETTINGS_ALLOWSUBTITLES", SaveSystem_Config_Get("SETTINGS_ALLOWSUBTITLES", false) } });
         }
 
         /// <summary>
@@ -109,14 +106,14 @@ namespace core.modules
         /// </summary>
         public void SaveSystem_GameData_Set<T>(string actorGUID, string key, T data)
         {
-            string _dataParse = DataToBinaryString(data);
+            string dataParse = DataToBinaryString(data);
 
             if (gameSaveData.GameData.ContainsKey(actorGUID))
-                gameSaveData.GameData.GetData(actorGUID).AddData(key, _dataParse);
+                gameSaveData.GameData.GetData(actorGUID).AddData(key, dataParse);
             else
             {
                 gameSaveData.GameData.AddData(actorGUID, new SaveDataPairs<string, string>());
-                gameSaveData.GameData.GetData(actorGUID).AddData(key, _dataParse);
+                gameSaveData.GameData.GetData(actorGUID).AddData(key, dataParse);
             }
         }
 
@@ -125,12 +122,12 @@ namespace core.modules
         /// </summary>
         public T SaveSystem_GameData_Get<T>(string actorGUID, string key, T defaultData)
         {
-            string _stringDefaultData = DataToBinaryString(defaultData);
+            string stringDefaultData = DataToBinaryString(defaultData);
 
             if (gameSaveData.GameData.ContainsKey(actorGUID))
             {
-                string _rawdata = gameSaveData.GameData.GetData(actorGUID).GetData(key, _stringDefaultData);
-                return BinaryStringToData<T>(_rawdata);
+                string rawData = gameSaveData.GameData.GetData(actorGUID).GetData(key, stringDefaultData);
+                return BinaryStringToData<T>(rawData);
             }
             else
                 return defaultData;
@@ -143,11 +140,11 @@ namespace core.modules
         {
             // Save data to file
             EventManager.Trigger("SaveSystem", new Dictionary<string, object> { { "isSaving", true } });
-            string _Path = GetSavePath();
+            string path = GetSavePath();
 
-            Debug.Log("Saving data to: " + _Path);
+            Debug.Log("Saving data to: " + path);
 
-            IO.WriteDataToFile<GameSaveData>(_Path, gameSaveData, true, true, onSaveDataSuccess);
+            IO.WriteDataToFile<GameSaveData>(path, gameSaveData, true, true, onSaveDataSuccess);
         }
 
         /// <summary>
@@ -158,21 +155,21 @@ namespace core.modules
             // Load and process data from file
             EventManager.Trigger("SaveSystem", new Dictionary<string, object> { { "isLoading", true } });
 
-            string _Path = GetSavePath();
+            string path = GetSavePath();
 
-            Debug.Log("Loading data from: " + _Path);
+            Debug.Log("Loading data from: " + path);
 
-            IO.ReadDataFromFile<GameSaveData>(_Path, true, onLoadDataSuccess);
+            IO.ReadDataFromFile<GameSaveData>(path, true, onLoadDataSuccess);
         }
 
         private string GetSavePath()
         {
-            string _Path = Path.Combine(Application.persistentDataPath, "savedata");
+            string path = Path.Combine(Application.persistentDataPath, "savedata");
 
-            if (!Directory.Exists(_Path))
-                Directory.CreateDirectory(_Path);
+            if (!Directory.Exists(path))
+                Directory.CreateDirectory(path);
 
-            return Path.Combine(_Path, "data.dat");
+            return Path.Combine(path, "data.dat");
         }
 
         private void onSaveDataSuccess()
@@ -181,10 +178,10 @@ namespace core.modules
             EventManager.Trigger("SaveSystem", new Dictionary<string, object> { { "isSaving", false } });
         }
 
-        private void onLoadDataSuccess(GameSaveData _data)
+        private void onLoadDataSuccess(GameSaveData data)
         {
             Debug.Log("LOAD SUCESSFULL!");
-            gameSaveData = _data;
+            gameSaveData = data;
             EventManager.Trigger("SaveSystem", new Dictionary<string, object> { { "isLoading", false } });
         }
     }

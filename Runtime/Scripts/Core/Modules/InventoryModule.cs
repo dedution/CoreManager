@@ -33,15 +33,15 @@ namespace core.modules
                 Debug.LogError("Inventory module not initialized!");
             }
 
-            InventoryItem _item = GetItemByID(itemID);
+            InventoryItem item = GetItemByID(itemID);
 
-            if(!_item) {
+            if (!item) {
                 Debug.LogError("Can't spawn unknown item (" + itemID + ")");
             }
             else {
-                // GameObject _itemGameObject = UnityEngine.Object.Instantiate(m_NodePrefab);
+                // GameObject itemGameObject = UnityEngine.Object.Instantiate(m_NodePrefab);
                 // Spawn item from pool system if available. Otherwise spawn item directly
-                Debug.LogWarning("Item spawning not implemented! (" + _item.itemID + ")");
+                Debug.LogWarning("Item spawning not implemented! (" + item.itemID + ")");
             }
         }
 

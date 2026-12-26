@@ -17,7 +17,7 @@ namespace core.modules
 
         public override void onInitialize()
         {
-            EventManager.Connect("SubtitleManager", OnSaveSystem);
+            EventManager.Connect(nameof(SubtitleModule), OnSaveSystem);
         }
 
         void OnSaveSystem(Dictionary<string, object> param)
@@ -32,11 +32,11 @@ namespace core.modules
             if (currentSubtitleTimer > 0 || SubtitleQueue.Count == 0 || InformSubtitle == null)
                 return;
 
-            string _subtitle = SubtitleQueue.Keys.ElementAt(0);
-            InformSubtitle(_subtitle, SubtitleQueue[_subtitle]);
-            currentSubtitleTimer = SubtitleQueue[_subtitle];
+            string subtitle = SubtitleQueue.Keys.ElementAt(0);
+            InformSubtitle(subtitle, SubtitleQueue[subtitle]);
+            currentSubtitleTimer = SubtitleQueue[subtitle];
 
-            SubtitleQueue.Remove(_subtitle);
+            SubtitleQueue.Remove(subtitle);
         }
 
         public void Subtitles_Say_Immediate(string subtitle, float time)

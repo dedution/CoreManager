@@ -30,37 +30,37 @@ namespace core.modules
             
         }
 
-        public void RegisterActor(GameActor _actor)
+        public void RegisterActor(GameActor actor)
         {
-            if (!ReferenceEquals(_actor, null))
+            if (!ReferenceEquals(actor, null))
             {
-                if(!m_registeredActors.ContainsKey(_actor.GetType().BaseType))
-                    m_registeredActors.Add(_actor.GetType().BaseType, new List<GameActor>());
+                if (!m_registeredActors.ContainsKey(actor.GetType().BaseType))
+                    m_registeredActors.Add(actor.GetType().BaseType, new List<GameActor>());
 
-                m_registeredActors[_actor.GetType().BaseType].Add(_actor);
+                m_registeredActors[actor.GetType().BaseType].Add(actor);
 
-                if(_actor.actorUpdatesViaManager)
-                    UpdateActors += _actor.onUpdate;
+                if (actor.actorUpdatesViaManager)
+                    UpdateActors += actor.onUpdate;
             }
         }
 
-        public void UnregisterActor(GameActor _actor)
+        public void UnregisterActor(GameActor actor)
         {
-            if (!ReferenceEquals(_actor, null))
+            if (!ReferenceEquals(actor, null))
             {
-                if(m_registeredActors.ContainsKey(_actor.GetType().BaseType))
-                    m_registeredActors[_actor.GetType().BaseType].Remove(_actor);
+                if (m_registeredActors.ContainsKey(actor.GetType().BaseType))
+                    m_registeredActors[actor.GetType().BaseType].Remove(actor);
 
-                if(_actor.actorUpdatesViaManager)
-                    UpdateActors -= _actor.onUpdate;
+                if (actor.actorUpdatesViaManager)
+                    UpdateActors -= actor.onUpdate;
             }
         }
 
         // Returns actors based on class type and gameobject instance id
-        public T[] FindActors<T>(int _actorInstanceID)
+        public T[] FindActors<T>(int actorInstanceID)
         {
             if(m_registeredActors.ContainsKey(typeof(T)) || typeof(T).IsSubclassOf(typeof(T)))
-                return m_registeredActors[typeof(T)].Where(_actor => _actor.gameObject.GetInstanceID() == _actorInstanceID).Cast<T>().ToArray();
+                return m_registeredActors[typeof(T)].Where(actor => actor.gameObject.GetInstanceID() == actorInstanceID).Cast<T>().ToArray();
             else
                 return null;
         }
@@ -72,10 +72,10 @@ namespace core.modules
 
             for (int i = 0; i < hitColliders.Length; i++)
             {
-                T[] _actors = FindActors<T>(hitColliders[i].gameObject.GetInstanceID());
+                T[] actors = FindActors<T>(hitColliders[i].gameObject.GetInstanceID());
 
-                if(!ReferenceEquals(_actors, null))
-                    availableActors.AddRange(_actors);
+                if (!ReferenceEquals(actors, null))
+                    availableActors.AddRange(actors);
             }
 
             return availableActors.ToArray();

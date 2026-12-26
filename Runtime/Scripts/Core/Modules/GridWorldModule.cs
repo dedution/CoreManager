@@ -14,11 +14,11 @@ namespace core.modules
         private bool m_wasInit = false;
         private bool m_isEnabled = true;
 
-        public void GridWorldManager_Init(int _chunkSize, Camera _mainCamera)
+        public void GridWorld_Init(int chunkSize, Camera mainCamera)
         {
             // Sets the necessary parameters for the grid manager to function properly
-            GridChunk_Size = _chunkSize;
-            m_GameCamera = _mainCamera;
+            GridChunk_Size = chunkSize;
+            m_GameCamera = mainCamera;
         }
 
         public override void UpdateModule(float deltaTime, float unscaledDeltaTime)
@@ -27,11 +27,11 @@ namespace core.modules
                 GridWorld_Update();
         }
 
-        public void GridWorld_AddChunk(GridWorldPiece _chunk)
+        public void GridWorld_AddChunk(GridWorldPiece chunk)
         {
             // Sets a new chunk id and adds it to the list
-            _chunk.ChunkID = GridWorldChunks.Count;
-            GridWorldChunks.Add(_chunk);
+            chunk.ChunkID = GridWorldChunks.Count;
+            GridWorldChunks.Add(chunk);
 
             // Init
             if (!m_wasInit)
@@ -64,12 +64,12 @@ namespace core.modules
                 chunkPosition.x += GridChunk_Size / 2f;
                 chunkPosition.z += GridChunk_Size / 2f;
 
-                float _chunkDistance = Vector3.Distance(chunkPosition, m_GameCamera.transform.position);
+                float chunkDistance = Vector3.Distance(chunkPosition, m_GameCamera.transform.position);
 
-                if (_chunkDistance < distance)
+                if (chunkDistance < distance)
                 {
                     targetIndex = chunk.ChunkID;
-                    distance = _chunkDistance;
+                    distance = chunkDistance;
                 }
             }
 
@@ -140,15 +140,15 @@ namespace core.modules
                     {
                         if (!targetIsX)
                         {
-                            GridWorldPiece _chunk = GridWorld_GetChunkAtPosition(new Vector3(targetChunk.x, 0, SpotsToFill[i].z));
+                            GridWorldPiece chunk = GridWorld_GetChunkAtPosition(new Vector3(targetChunk.x, 0, SpotsToFill[i].z));
 
-                            _chunk.UpdateChunkPosition(SpotsToFill[i]);
+                            chunk.UpdateChunkPosition(SpotsToFill[i]);
                         }
                         else
                         {
-                            GridWorldPiece _chunk = GridWorld_GetChunkAtPosition(new Vector3(SpotsToFill[i].x, 0, targetChunk.z));
+                            GridWorldPiece chunk = GridWorld_GetChunkAtPosition(new Vector3(SpotsToFill[i].x, 0, targetChunk.z));
 
-                            _chunk.UpdateChunkPosition(SpotsToFill[i]);
+                            chunk.UpdateChunkPosition(SpotsToFill[i]);
                         }
                     }
                 }
@@ -243,16 +243,16 @@ namespace core.modules
                     //Teleport chunks to correct position
                     foreach (Vector3 originPos in RepoList.Keys)
                     {
-                        GridWorldPiece _chunker = GridWorld_GetChunkAtPosition(originPos);
+                        GridWorldPiece chunkAtOrigin = GridWorld_GetChunkAtPosition(originPos);
 
-                        _chunker.UpdateChunkPosition(RepoList[originPos]);
+                        chunkAtOrigin.UpdateChunkPosition(RepoList[originPos]);
 
                         SpotsToFill.Remove(RepoList[originPos]);
                     }
 
-                    GridWorldPiece _chunk = GridWorld_GetChunkAtPosition(DiagChunk_Origin);
+                    GridWorldPiece chunk = GridWorld_GetChunkAtPosition(DiagChunk_Origin);
 
-                    _chunk.UpdateChunkPosition(SpotsToFill[0]);
+                    chunk.UpdateChunkPosition(SpotsToFill[0]);
                 }
             }
         }
@@ -348,24 +348,24 @@ namespace core.modules
             return Chunks;
         }
 
-        public void GridWorldManager_Reset(int _chunkSize = 25, Camera _mainCamera = null)
+        public void GridWorld_Reset(int chunkSize = 25, Camera mainCamera = null)
         {
             m_wasInit = false;
             GridWorldChunks.Clear();
-            GridChunk_Size = _chunkSize;
+            GridChunk_Size = chunkSize;
             GridChunk_CurrentIndex = 4;
-            GridWorldManager_SetCamera(_mainCamera);
+            GridWorld_SetCamera(mainCamera);
         }
 
-        public void GridWorldManager_SetCamera(Camera _mainCamera)
+        public void GridWorld_SetCamera(Camera mainCamera)
         {
-            m_GameCamera = _mainCamera;
+            m_GameCamera = mainCamera;
             GridWorld_Init();
         }
 
-        public void GridWorldManager_SetEnabled(bool _isEnabled)
+        public void GridWorld_SetEnabled(bool isEnabled)
         {
-            m_isEnabled = _isEnabled;
+            m_isEnabled = isEnabled;
         }
     }
 }

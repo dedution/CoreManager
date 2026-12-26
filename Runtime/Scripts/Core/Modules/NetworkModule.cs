@@ -40,7 +40,7 @@ namespace core.modules
 
             private set { }
         }
-        private delegate void listenerDelegate(object _rawdata);
+        private delegate void listenerDelegate(object rawData);
         private listenerDelegate m_networkListener;
         private Queue<UnityAction> m_networkQueue = new Queue<UnityAction>();
         private NetworkController m_networkController;
